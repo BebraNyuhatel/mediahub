@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Регистрация</h2>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="alert alert-danger">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<form class="form" method="post">
+  <label>Логин</label>
+  <input name="username" placeholder="min 3 символа">
+
+  <label>Пароль</label>
+  <input name="password" type="password" placeholder="min 8 символа" required>
+
+  <button class="btn btn-primary" type="submit">Создать аккаунт</button>
+</form>
+{% endblock %}
